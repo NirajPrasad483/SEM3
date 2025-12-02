@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+struct input {
+    int x, y, d;
+};
+
+
+int main() {
+    int x_dir[8] = {1,-1,0,0, 1,1,-1,-1};
+    int y_dir[8] = {0,0,1,-1, 1,-1,1,-1};
+    int t;
+    cin >> t;
+    while (t--) {
+        int n, k;
+        cin >> n >> k;
+
+        vector<vector<int>> squ(n, vector<int>(n, -1));
+        queue<input> q;
+
+        for (int i = 0; i < k; i++) {
+            int x, y;
+            cin >> x >> y;
+            x--, y--;  
+            squ[x][y] = 0;
+            q.push({x, y, 0});
+        }
+
+        int ans = 0;
+
+        while (!q.empty()) {
+            input cur = q.front(); 
+            q.pop();
+            int x = cur.x, y = cur.y, d = cur.d;
+            ans = max(ans, d);
+
+            for (int i = 0; i < 8; i++) {
+                int new_x = x + x_dir[i];
+                int new_y = y + y_dir[i];
+                if (new_x >= 0 && new_x < n && new_y >= 0 && new_y < n && squ[new_x][new_y] == -1) {
+                    squ[new_x][new_y] = d + 1;
+                    q.push({new_x, new_y, d + 1});
+                }
+            }
+        }
+
+        cout << ans << "\n";
+    }
+    return 0;
+}

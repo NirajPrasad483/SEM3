@@ -1,0 +1,98 @@
+#include<iostream>
+#define ll long long
+using namespace std;
+const ll MOD = 1000000007;
+void copyMatrix(ll a[41][41],ll b[41][41],ll k){
+    for(ll i=0;i<k;i++){
+        for(ll j=0;j<k;j++){
+            a[i][j]=b[i][j];
+        }
+    }
+}
+
+
+void multiply(ll A[41][41], ll B[41][41], ll ans[41][41], ll k) {
+    ll temp[41][41] = {0};
+    for (ll i = 0; i < k; i++) {
+        for (ll j = 0; j < k; j++) {
+            temp[i][j] = 0;
+            for (ll x = 0; x < k; x++) {
+                temp[i][j] = (temp[i][j] + (A[i][x] * B[x][j]) % MOD) % MOD;
+            }
+        }
+    }
+    copyMatrix(ans,temp,k);
+}
+
+
+
+void power(ll M[41][41], ll ans[41][41], ll d, ll k) {
+
+    for (ll i = 0; i < k; i++) {
+        for (ll j = 0; j < k; j++) {
+            if(i == j) ans[i][j]=1;
+            else ans[i][j]=0;
+        }
+    }
+    
+    if (d == 0) return;
+    if (d == 1) {
+        copyMatrix(ans,M,k);
+        return;
+    }
+
+    ll root[41][41];
+    power(M, root, d / 2, k);
+
+    ll rootSq[41][41];
+    multiply(root, root, rootSq, k);
+
+    if (d % 2 == 0) {copyMatrix(ans,rootSq,k);} 
+    else multiply(rootSq, M, ans, k);
+}
+
+int main() {
+    ll n, k, d;
+    cin >> n >> k >> d;
+
+    
+    
+    ll M[41][41] = {0};
+    for (ll j = 0; j < k; j++) {
+        M[0][j] = j + 1; 
+    }
+    for (ll i = 1; i < k; i++) {
+        M[i][i - 1] = 1;
+    }
+    
+    
+
+    
+    ll Md[41][41];
+    power(M, Md, d, k);
+
+    
+    
+   
+    ll S0[41] = {0};
+    S0[0] = n;
+
+    
+    
+
+    ll Sd[41] = {0};
+    for (ll i = 0; i < k; i++) {
+        for (ll j = 0; j < k; j++) {
+            Sd[i] = (Sd[i] + (Md[i][j] * S0[j]) % MOD) % MOD;
+        }
+    }
+    
+    
+
+
+    ll ans = 0;
+    for (ll i = 0; i < k; i++) ans = (ans + Sd[i]) % MOD;
+
+    cout << ans << "\n";
+    return 0;
+}

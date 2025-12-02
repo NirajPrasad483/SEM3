@@ -1,0 +1,86 @@
+#include <iostream>
+using namespace std;
+#define ll long long
+
+const ll MAXN = 100000;
+struct Node {
+    int v;
+    Node* next;
+};
+
+ll n,m;
+ll timer=0;
+ll parent[2*MAXN+1];
+ll time_in[2*MAXN+1];
+ll time_out[2*MAXN+1];
+ll depth[2*MAXN+1];
+Node* adjacent[2*MAXN+1];
+bool visited[2*MAXN+1]={false};
+
+void addEdge(ll u, ll v) {
+    Node* p = new Node();
+    p->v = v;
+    p->next = adjacent[u];
+    adjacent[u] = p;
+}
+
+void dfs(ll u, ll p, ll d) {
+    visited[u] = true;
+    depth[u] = d;
+    parent[u] = p;         
+    time_in[u] = ++timer;
+
+    Node* ptr = adjacent[u];
+    while (ptr != nullptr) {
+        ll v = ptr->v;
+        if (!visited[v]) {
+            dfs(v, u, d + 1);   
+        }
+        ptr = ptr->next;
+    }
+
+    time_out[u] = ++timer;
+}
+
+
+int main() {
+    cin >> n>>m;
+    for (ll i = 1; i <= n; i++) adjacent[i] = nullptr;
+
+    for (ll i = 0; i < n - 1; i++) {
+        ll u, v;
+        cin >> u >> v;
+        addEdge(u, v);
+        addEdge(v, u);
+    }
+    dfs(1, 0,0);
+    
+    for(ll i=0;i<m;i++){
+        ll x;
+        cin>>x;
+        ll arr[x];
+        for(ll j=0;j<x;j++){
+            cin>>arr[j];
+        }
+        ll y=arr[0];
+        for(ll j=1;j<x;j++){
+            if(depth[arr[j]]>depth[y]) y=arr[j];
+        }
+        bool found=true;
+        for(ll j=0;j<x;j++){
+            if(parent[arr[j]]==0) parent[arr[j]]=arr[j];
+            if(time_in[parent[arr[j]]]<=time_in[y] && time_out[parent[arr[j]]]>=time_out[y]){
+                continue;
+            }
+            else{
+                found=false;
+                break;
+            }
+        }
+        if(found) cout<<"YES"<<endl;
+        else cout<<"NO"<<endl;
+        
+
+    }
+
+}

@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+#define ll long long
+
+const ll MAXN = 100000;
+struct Node {
+    ll v;
+    Node* next;
+};
+
+ll n;
+ll c[MAXN+1];
+ll a[MAXN+1];
+ll depth[MAXN+1];
+Node* adjacent[MAXN+1];
+bool visited[MAXN+1]={false};
+
+void addEdge(ll u, ll v) {
+    Node* p = new Node();
+    p->v = v;
+    p->next = adjacent[u];
+    adjacent[u] = p;
+}
+
+
+void dfs(ll u, ll d) {
+    visited[u] = true;
+    depth[u] = d;
+
+    Node* p = adjacent[u];
+    while (p != nullptr) {
+        ll v = p->v;
+        if (!visited[v]) dfs(v, d + 1);
+        p = p->next;
+    }
+}
+
+
+int main() {
+    cin >> n;
+    for (ll i = 1; i <= n; i++) {
+        cin >> c[i];
+        a[i] = (12 - c[i]) % 12;
+        adjacent[i] = nullptr;
+    }
+    
+
+    for (ll i = 0; i < n - 1; i++) {
+        ll u, v;
+        cin >> u >> v;
+        addEdge(u, v);
+        addEdge(v, u);
+    }
+    dfs(1, 0);
+    ll even_sum = 0, odd_sum = 0;
+    ll even_cnt = 0, odd_cnt = 0;
+
+    for (ll i = 1; i <=n; i++) {
+        if (depth[i] % 2 == 0) {
+            even_sum += a[i];
+            even_cnt++;
+        } else {
+            odd_sum += a[i];
+            odd_cnt++;
+        }
+    }
+
+    ll S = (even_sum - odd_sum) % 12;
+    if (S < 0) S += 12;
+    ll ans = 0;
+    if (S == 0) ans = n;
+    else if (S == 1) ans = odd_cnt;
+    else if (S == 11) ans = even_cnt;
+    else ans = 0;
+
+    cout << ans << "\n";
+
+    return 0;
+}

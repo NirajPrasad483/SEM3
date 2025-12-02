@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int n,d,t;
+    cin>>n>>d>>t;
+    queue<int> q;
+    vector<int> input;
+    vector<int> output;
+    vector<int> compare;
+    for(int i=0;i<n;i++){
+        int x,y;
+        cin>>x>>y;
+        input.push_back(x);
+        compare.push_back(x+y);
+        while(!q.empty() && q.front()<x-d){
+            output.push_back(x);
+            q.pop();
+        }
+        q.push(x);
+    }
+    while(!q.empty()){
+        output.push_back(t);
+        q.pop();
+    }
+    int cnt=0;
+    for(int i=0;i<n;i++){
+        if(output[i]>=compare[i]){
+            cnt++;
+        }
+    }
+    cout<<cnt;
+    
+}

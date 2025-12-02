@@ -1,0 +1,91 @@
+#include<iostream>
+using namespace std;
+int m,n;
+int a[2505][2505];
+int temp[2505][2505];
+int dx[4] = {0, 0, 1, -1};
+int dy[4] = {1, -1, 0, 0};
+
+void dfs(int x, int y){
+    temp[x][y]=0;
+    for(int i=0;i<4;i++){
+        int newX = x + dx[i];
+        int newY = y + dy[i];
+        if(newX>=0 && newX<m && newY>=0 && newY<n && temp[newX][newY]==1){
+            dfs(newX,newY);
+        }
+    }
+    return ;
+}
+
+int number_of_island(){
+    int count = 0;
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            temp[i][j]=a[i][j];
+        }
+    }
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            if(temp[i][j]==1){
+                count++;
+                dfs(i,j);
+            }
+        }
+    }
+    return count;
+}
+
+int main(){
+    cin>>m>>n;
+    int ones=0;
+    for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+            cin>>a[i][j];
+            if(a[i][j]==1){
+                ones++;
+        }
+    }}
+    
+    
+
+    int island = number_of_island();
+    if(island!=1) {
+        cout<<0;
+        return 0;
+    }
+    
+    if(ones==m*n){
+        if(m==1 && n==1){
+            cout<<1;
+            return 0;
+        }
+        else if((m==1 && n==2 ) || (n==1 && m==2) ){
+            cout<<2;
+            return 0;
+        }
+        else if(m==1 || n==1){
+            cout<<1;
+            return 0;
+        }
+        cout<<2;
+        return 0;
+    }
+    else {
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(a[i][j]==1){
+                    a[i][j]=0;
+                    int new_island = number_of_island();
+                    if(new_island!=1){
+                        cout<<1;
+                        return 0;
+                    }
+                    a[i][j]=1;
+                }
+            }
+        }
+        cout<<2;
+        return 0;
+    }
+}

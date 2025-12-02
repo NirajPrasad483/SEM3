@@ -1,0 +1,59 @@
+#include<iostream>
+using namespace std;
+int main(){
+    int n,m;
+    cin>>n>>m;
+    int gird[n][m];
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            cin>>gird[i][j];
+        }
+    }
+    int maxsum=-1e9;
+    int Top=0,Left=0,Right=0,Bottom=0;
+    for(int top=0;top<n;top++){
+        int sum[m];
+        for(int i=0;i<m;i++){
+            sum[i]=0;
+        }
+        for(int bot=top;bot<n;bot++){
+            for(int left=0;left<m;left++){
+                sum[left]=sum[left]+gird[bot][left];
+            }
+            int cursum=sum[0];
+            int bestsum=sum[0];
+            int start=0;
+            int tempstart=0;
+            int end=0;
+            for(int i=1;i<m;i++){
+                if(sum[i]>cursum+sum[i]){
+                    cursum=sum[i];
+                    tempstart=i;
+                }
+                else{
+                    cursum=cursum+sum[i];
+                }
+                if(cursum>bestsum){
+                    bestsum=cursum;
+                    start=tempstart;
+                    end=i;
+                }
+            }
+            if(bestsum>maxsum){
+                maxsum=bestsum;
+                Top=top;
+                Bottom=bot;
+                Left=start;
+                Right=end;
+            }
+            
+        }
+
+    }
+    if(maxsum<0)cout<<"NO"<<endl;
+    else{
+    cout<<maxsum<<endl;
+    cout<<Top+1<<" "<<Left+1<<endl;
+    cout<<Bottom+1<<" "<<Right+1<<endl;}
+    return 0;
+}
